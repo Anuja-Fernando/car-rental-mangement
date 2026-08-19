@@ -21,13 +21,16 @@ public class LoginController {
     public String showLoginPage() {
         return "login";
     }
-
+    @GetMapping("/index")
+    public String showwelcomepage () {
+        return "index";
+    }
     @PostMapping("/login")
     public String processLogin(@RequestParam String username, @RequestParam String password, Model model) {
         Login user = service.log(username, password);
 
         if (user != null) {
-            return "redirect:/welcome";
+            return "redirect:/index";
         } else {
             model.addAttribute("error", "Invalid username or password");
             return "redirect:/login";
